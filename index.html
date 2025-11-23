@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Urban Supply - Online Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+    body {
+      background: #f5f5f7;
+      color: #111827;
+      line-height: 1.5;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .cart {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .cart-count {
+      background: #f97316;
+      color: #111827;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .hero {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      margin-bottom: 1.75rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: #111827;
+      color: white;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid #d1d5db;
+      color: #374151;
+    }
+
+    .hero-stats {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 0.6rem;
+    }
+
+    .hero-visual {
+      text-align: center;
+    }
+
+    .hero-card {
+      background: #111827;
+      color: white;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-card p {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      background: rgba(249, 115, 22, 0.16);
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .hero-tagline {
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .product {
+      background: white;
+      border-radius: 0.9rem;
+      padding: 0.9rem;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 0.7rem;
+      background: linear-gradient(135deg, #e5e7eb, #d1d5db);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    .product-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: #6b7280;
+      min-height: 2.4em;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.25rem;
+    }
+
+    .product-price {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .product-tag {
+      font-size: 0.75rem;
+      background: #eef2ff;
+      color: #4f46e5;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .btn-add {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      border: none;
+      background: #111827;
+      color: white;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-add:hover {
+      opacity: 0.9;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1.6fr);
+      gap: 1.3rem;
+      align-items: flex-start;
+    }
+
+    .summary {
+      background: white;
+      border-radius: 0.9rem;
+      padding: 1rem;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .summary h2 {
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .summary-items {
+      font-size: 0.8rem;
+      margin: 0.5rem 0 0.75rem;
+      max-height: 160px;
+      overflow: auto;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 0.4rem;
+    }
+
+    .summary-items p {
+      margin-bottom: 0.2rem;
+    }
+
+    .summary-note {
+      font-size: 0.75rem;
+      color: #6b7280;
+      margin-top: 0.4rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero, .layout {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="logo">Urban Supply</div>
+      <div class="tagline">Tech & lifestyle essentials</div>
+    </div>
+    <div class="cart">
+      <span>Cart</span>
+      <span class="cart-count" id="cart-count">0</span>
+      <span id="cart-total">$0.00</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="hero-badge">New season · Urban gear</div>
+        <h1>Urban Supply – Minimal Online Store Experience</h1>
+        <p>
+          Discover a clean, modern shopping interface designed for everyday
+          tech and lifestyle products. Simple layout, fast browsing, and a
+          smooth cart experience.
+        </p>
+        <p class="hero-stats">
+          • Curated essentials for study, work & travel<br />
+          • Responsive design for desktop and mobile<br />
+          • Front-end prototype ready for deployment
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="scrollToProducts()">Browse products</button>
+          <button class="btn btn-ghost" onclick="alert('This is a demo store interface. Orders are not actually processed.')">
+            Store info
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-chip">
+            <span>🧩</span> <span>Clean UI · Fast setup</span>
+          </div>
+          <h2>Urban Supply Overview</h2>
+          <p>
+            A compact e-commerce prototype that demonstrates product listing,
+            cart interactions, and a simple checkout flow.
+          </p>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:0.5rem;">
+            <div>
+              <div class="hero-price" id="summary-hero-total">$0.00</div>
+              <div class="hero-tagline">Current cart total</div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;color:#9ca3af;">Visitors online</div>
+              <div style="font-size:1.2rem;font-weight:700;">23</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products-section" class="layout">
+      <div>
+        <h2 class="section-title">Featured products</h2>
+        <div class="grid">
+          <!-- Product 1 -->
+          <article class="product" data-name="Minimalist Backpack" data-price="39.9">
+            <div class="product-image">Minimalist Backpack</div>
+            <div class="product-title">Minimalist Backpack</div>
+            <div class="product-desc">
+              Lightweight everyday backpack perfect for campus, coffee shops, and short trips.
+            </div>
+            <div class="product-footer">
+              <div>
+                <div class="product-price">$39.90</div>
+                <div class="product-tag">Student favorite</div>
+              </div>
+              <button class="btn-add">Add to cart</button>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product" data-name="Wireless Study Headphones" data-price="59.5">
+            <div class="product-image">Wireless Headphones</div>
+            <div class="product-title">Wireless Study Headphones</div>
+            <div class="product-desc">
+              Focus mode on. Over-ear, comfortable, and great battery life for long study sessions.
+            </div>
+            <div class="product-footer">
+              <div>
+                <div class="product-price">$59.50</div>
+                <div class="product-tag">Best seller</div>
+              </div>
+              <button class="btn-add">Add to cart</button>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product" data-name="Smart Reusable Notebook" data-price="18.0">
+            <div class="product-image">Reusable Notebook</div>
+            <div class="product-title">Smart Reusable Notebook</div>
+            <div class="product-desc">
+              Write, scan, and reuse. Perfect mix of analog notes and digital backup.
+            </div>
+            <div class="product-footer">
+              <div>
+                <div class="product-price">$18.00</div>
+                <div class="product-tag">Eco friendly</div>
+              </div>
+              <button class="btn-add">Add to cart</button>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="product" data-name="USB-C Multi Hub" data-price="24.9">
+            <div class="product-image">USB-C Hub</div>
+            <div class="product-title">USB-C Multi Hub</div>
+            <div class="product-desc">
+              Connect everything to your laptop: HDMI, USB-A, SD card, and more.
+            </div>
+            <div class="product-footer">
+              <div>
+                <div class="product-price">$24.90</div>
+                <div class="product-tag">Tech essential</div>
+              </div>
+              <button class="btn-add">Add to cart</button>
+            </div>
+          </article>
+
+          <!-- Product 5 -->
+          <article class="product" data-name="Campus Coffee Tumbler" data-price="14.5">
+            <div class="product-image">Coffee Tumbler</div>
+            <div class="product-title">Campus Coffee Tumbler</div>
+            <div class="product-desc">
+              Keep your americano hot between classes. Leak-proof and backpack safe.
+            </div>
+            <div class="product-footer">
+              <div>
+                <div class="product-price">$14.50</div>
+                <div class="product-tag">New</div>
+              </div>
+              <button class="btn-add">Add to cart</button>
+            </div>
+          </article>
+
+          <!-- Product 6 -->
+          <article class="product" data-name="Desk LED Light Bar" data-price="32.0">
+            <div class="product-image">LED Light Bar</div>
+            <div class="product-title">Desk LED Light Bar</div>
+            <div class="product-desc">
+              Eye-friendly lighting for late-night assignments and coding sessions.
+            </div>
+            <div class="product-footer">
+              <div>
+                <div class="product-price">$32.00</div>
+                <div class="product-tag">Study setup</div>
+              </div>
+              <button class="btn-add">Add to cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <aside class="summary">
+        <h2>Cart summary</h2>
+        <div class="summary-row">
+          <span>Items</span>
+          <span id="summary-items-count">0</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated total</span>
+          <span id="summary-total">$0.00</span>
+        </div>
+
+        <div class="summary-items" id="summary-items-list">
+          <p>No items yet. Click “Add to cart” to start your selection.</p>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;" onclick="checkout()">
+          Proceed to demo checkout
+        </button>
+
+        <p class="summary-note">
+          This website is a demo store interface. Orders and payments are not actually processed.
+        </p>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Urban Supply · Demo site for educational use only. No real purchases.
+  </footer>
+
+  <script>
+    let cartCount = 0;
+    let cartTotal = 0;
+    const cartCountEl = document.getElementById("cart-count");
+    const cartTotalEl = document.getElementById("cart-total");
+    const summaryItemsCountEl = document.getElementById("summary-items-count");
+    const summaryTotalEl = document.getElementById("summary-total");
+    const summaryItemsListEl = document.getElementById("summary-items-list");
+    const summaryHeroTotalEl = document.getElementById("summary-hero-total");
+
+    function formatPrice(value) {
+      return "$" + value.toFixed(2);
+    }
+
+    function scrollToProducts() {
+      document.getElementById("products-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function updateUI() {
+      cartCountEl.textContent = cartCount;
+      cartTotalEl.textContent = formatPrice(cartTotal);
+      summaryItemsCountEl.textContent = cartCount;
+      summaryTotalEl.textContent = formatPrice(cartTotal);
+      summaryHeroTotalEl.textContent = formatPrice(cartTotal);
+    }
+
+    function addToCart(name, price) {
+      cartCount += 1;
+      cartTotal += price;
+
+      const line = document.createElement("p");
+      line.textContent = "• " + name + " – " + formatPrice(price);
+      summaryItemsListEl.appendChild(line);
+
+      if (cartCount === 1) {
+        summaryItemsListEl.firstElementChild?.remove();
+      }
+
+      updateUI();
+    }
+
+    function checkout() {
+      if (cartCount === 0) {
+        alert("Your cart is empty. Add a few items first 🙂");
+        return;
+      }
+
+      alert(
+        "This is a demo checkout.\n\n" +
+        "Items in cart: " + cartCount + "\n" +
+        "Total: " + formatPrice(cartTotal) + "\n\n" +
+        "Orders and payments are not actually processed."
+      );
+    }
+
+    document.querySelectorAll(".product").forEach((productEl) => {
+      const name = productEl.getAttribute("data-name");
+      const price = parseFloat(productEl.getAttribute("data-price"));
+      const btn = productEl.querySelector(".btn-add");
+
+      btn.addEventListener("click", () => addToCart(name, price));
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
